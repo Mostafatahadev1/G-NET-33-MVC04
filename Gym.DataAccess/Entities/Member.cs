@@ -24,7 +24,7 @@ namespace Gym.DataAccess.Entities
 
         public ICollection<MemberShip> MemberShips { get; set; }
             = new HashSet<MemberShip>();
-
+        public string PhoneUrl { get; set; }
     }
 
 

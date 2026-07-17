@@ -1,3 +1,4 @@
+using Gym.BusinessLogic;
 using Gym.DataAccess.Repositries;
 using Gym.Presentation.Data.Contexts;
 using Gym.Presentation.Data.Seeder;
@@ -23,6 +24,7 @@ builder.Services.AddControllersWithViews();
     ??throw new InvalidOperationException("Connection string 'DefaultConnection' Not found");
 
 builder.Services.AddGymDataAccess(connectionString);
+builder.Services.AddBusinessLogic();
 
 var app = builder.Build();
 
