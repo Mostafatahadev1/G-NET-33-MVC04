@@ -10,6 +10,10 @@ namespace Gym.DataAccess.Entities
     {
         public DateTime JoinDate { get; set; }
 
+
+        public string? Photo { get; set; }
+
+
         // Health Record 
 
         public HealthRecord HealthRecord { get; set; } = null!;

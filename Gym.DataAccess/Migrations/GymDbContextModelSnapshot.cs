@@ -61,7 +61,8 @@ namespace Gym.DataAccess.Migrations
                     b.HasIndex("SessionId");
 
                     b.HasIndex("MemberId", "SessionId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0 ");
 
                     b.ToTable("Bookings", (string)null);
                 });
@@ -124,6 +125,9 @@ namespace Gym.DataAccess.Migrations
 
                     b.Property<int>("MemberId")
                         .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -332,6 +336,9 @@ namespace Gym.DataAccess.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Photo")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");

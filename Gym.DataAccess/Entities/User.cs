@@ -21,5 +21,8 @@ namespace Gym.DataAccess.Entities
         public Gender Gender { get; set; } // 0,1
 
         public Address Address { get; set; } = null!;
+
+        public string? Photo { get; set; }
+
     }
 }

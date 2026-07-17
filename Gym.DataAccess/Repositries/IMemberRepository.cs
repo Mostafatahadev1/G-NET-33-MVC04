@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Gym.DataAccess.Repositries
 {
-    internal class IMemberRepository
+    public interface IMemberRepository : IRepository<Member>
     {
 
 
