@@ -10,6 +10,10 @@ namespace Gym.DataAccess.Entities
     {
         public DateTime JoinDate { get; set; }
 
+
+        public string? Photo { get; set; }
+
+
         // Health Record 
 
         public HealthRecord HealthRecord { get; set; } = null!;
@@ -20,7 +24,8 @@ namespace Gym.DataAccess.Entities
 
         public ICollection<MemberShip> MemberShips { get; set; }
             = new HashSet<MemberShip>();
-
+        public string PhoneUrl { get; set; }
+        public DateOnly DateOfBirth { get; set; }
     }
 
 

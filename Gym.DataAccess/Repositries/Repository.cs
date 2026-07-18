@@ -31,8 +31,8 @@ namespace Gym.DataAccess.Repositries
         public async Task AddAsync(TEntity entity, CancellationToken cancellationToken = default)
          => await _dbSet.AddAsync(entity, cancellationToken);    
 
-        public async Task<bool> ExistAsync(int id, CancellationToken cancellationToken = default)
-        =>await _dbSet.AnyAsync(t=>t.Id == id, cancellationToken);
+        public async Task<bool> ExistAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken = default)
+        =>await _dbSet.AnyAsync(predicate, cancellationToken);
 
         public async Task<IReadOnlyList<TEntity>> FindAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken = default)
            => await _dbSet.Where(predicate).ToListAsync(cancellationToken);
@@ -50,7 +50,7 @@ namespace Gym.DataAccess.Repositries
         public void Update(TEntity entity)
            => _dbSet.Update(entity);
 
-        public Task<int> SaveChangesAsync()
-       =>_dbContext.SaveChangesAsync();
+        public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+       =>_dbContext.SaveChangesAsync(cancellationToken);
     }
 }

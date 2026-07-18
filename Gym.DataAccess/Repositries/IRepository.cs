@@ -27,7 +27,7 @@ namespace Gym.DataAccess.Repositries
         //FindAsync x=> x.Name
 
 
-        Task<bool>ExistAsync(int id , CancellationToken cancellationToken = default);
+        Task<bool>ExistAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken = default);
 
 
         Task AddAsync (TEntity entity , CancellationToken cancellationToken = default);
@@ -38,7 +38,7 @@ namespace Gym.DataAccess.Repositries
         Task SoftDeleteAsync(TEntity entity, CancellationToken cancellationToken = default);
 
 
-        Task<int> SaveChangesAsync();
+        Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 
 
     }
