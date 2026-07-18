@@ -36,5 +36,12 @@ namespace Gym.Presentation.Controllers
         // to solve problem we need use services
 
         // services => business logic
+
+
+        // Vaildation  And AntiForegery
+
+        // 1- jquery.Validate.min.js => Clinet side Validation (unobtrusive vaildation )
+
+        // 2- Vaildate.Unbrostive.min.js => Clinet side vaildation 
     }
 }

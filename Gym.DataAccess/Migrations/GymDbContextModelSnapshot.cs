@@ -361,8 +361,15 @@ namespace Gym.DataAccess.Migrations
                 {
                     b.HasBaseType("Gym.DataAccess.Entities.User");
 
+                    b.Property<DateOnly>("DateOfBirth")
+                        .HasColumnType("date");
+
                     b.Property<DateTime>("JoinDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("PhoneUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasIndex("Email")
                         .IsUnique();
