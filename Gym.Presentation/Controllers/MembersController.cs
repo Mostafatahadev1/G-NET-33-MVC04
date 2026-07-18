@@ -1,28 +1,40 @@
 ﻿using Gym.BusinessLogic.Services;
-using Gym.DataAccess.Entities;
-using Gym.DataAccess.Repositries;
+using Gym.BusinessLogic.ViewModel.Members;
 using Microsoft.AspNetCore.Mvc;
+using System.Reflection.Metadata.Ecma335;
 
 namespace Gym.Presentation.Controllers
 {
     public class MembersController(IMemberService members) : Controller
     {
-        public async Task<IActionResult> Index(CancellationToken cancellationToken)
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
-            var items = await members.GetAllAsync(cancellationToken);
-            return View(items); // views / member / index.htmlcs
+            var items = await members.GetAllAsync(ct);
+            return View(items); // Views/Members/Index.cshtml
         }
-        // problems 
 
+        [HttpGet]
+        public async Task <IActionResult> Create()
+        {
+
+
+            return View(members);
+        }
+
+
+
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateMemberViewModel model , CancellationToken cancellationToken )
+        {
+            return View ();
+        }
+        // problems
 
         // 1 - test business logic without http request ?
-        // 2- same logic needed in Apl and MVC ? 
+        // 2 - same logic needed in API and MVC ?
 
-        // to solve problem we need use services 
+        // to solve problem we need use services
 
-        // services => bussines logic 
-
-
-
+        // services => business logic
     }
 }

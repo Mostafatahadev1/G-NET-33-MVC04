@@ -19,6 +19,7 @@ namespace Gym.BusinessLogic.Services
     {
         public Task<IEnumerable<MemberIndexViewModel>> GetAllAsync(CancellationToken cancellationToken = default);
 
+        public Task <bool> CreateAsync(CreateMemberViewModel model, CancellationToken cancellationToken = default);
     }
 
 
